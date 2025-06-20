@@ -1,0 +1,1 @@
+docker build --file "apps/main-server/Dockerfile" . --tag "main-server" --build-arg APP_NAME=main-server --build-arg APP_DIR=apps/main-server

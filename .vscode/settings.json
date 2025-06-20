@@ -1,0 +1,36 @@
+{
+  "prettier.enable": true,
+  "eslint.validate": ["javascript", "typescript", "vue"],
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "none"
+  },
+  "editor.insertSpaces": true,
+  "editor.renderWhitespace": "boundary",
+  "editor.trimAutoWhitespace": true,
+  "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+  "workbench.editor.labelFormat": "medium",
+  "workbench.tree.indent": 13,
+  "workbench.editor.highlightModifiedTabs": true,
+  "workbench.editor.pinnedTabSizing": "normal",
+  "workbench.editor.titleScrollbarSizing": "large",
+  "explorer.compactFolders": false,
+  "git.mergeEditor": true,
+  "files.trimTrailingWhitespace": true,
+  "thunder-client.saveRequestOnSend": true,
+  "vue.updateImportsOnFileMove.enabled": false,
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+}

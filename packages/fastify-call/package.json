@@ -1,0 +1,30 @@
+{
+  "name": "fastify-call",
+  "version": "2.0.2",
+  "description": "fastify call self method",
+  "main": "index.js",
+  "scripts": {
+    "test": "tap test.js",
+    "example": "node example.js",
+    "npm-upgrade": "npx npm-upgrade"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huangang/fastify-call.git"
+  },
+  "keywords": [
+    "fastify",
+    "callself"
+  ],
+  "author": "huangang <huangang.zhang@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "fastify-plugin": "^4.5.1"
+  },
+  "devDependencies": {
+    "fastify": "^4.25.1",
+    "npm-upgrade": "^3.1.0",
+    "simple-get": "^4.0.1",
+    "tap": "^18.6.1"
+  }
+}

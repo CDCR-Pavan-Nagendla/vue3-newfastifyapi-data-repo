@@ -1,0 +1,29 @@
+{
+  "name": "fastify-server-app",
+  "version": "1.0.0",
+  "description": "fastify server startup",
+  "main": "index.js",
+  "scripts": {
+    "npm-upgrade": "npx npm-upgrade"
+  },
+  "keywords": [
+    "fastify",
+    "logger",
+    "config"
+  ],
+  "author": "cdcr <cdcr@cdcr.ca.gov>",
+  "license": "MIT",
+  "dependencies": {
+    "@cdcr/config-service-bindings": "workspace:*",
+    "close-with-grace": "^1.2.0",
+    "config": "^3.3.9",
+    "fastify": "^4.25.1",
+    "fastify-logger-config": "workspace:*",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/config": "^3.3.3",
+    "@types/node": "^20.10.5",
+    "npm-upgrade": "^3.1.0"
+  }
+}

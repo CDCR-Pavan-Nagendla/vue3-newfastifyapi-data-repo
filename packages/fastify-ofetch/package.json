@@ -1,0 +1,23 @@
+{
+  "name": "fastify-ofetch",
+  "version": "1.0.0",
+  "description": "fastify wrapper around ofetch",
+  "main": "index.js",
+  "scripts": {
+    "npm-upgrade": "npx npm-upgrade"
+  },
+  "keywords": [
+    "fastify",
+    "logger",
+    "config"
+  ],
+  "author": "cdcr <cdcr@cdcr.ca.gov>",
+  "license": "MIT",
+  "dependencies": {
+    "ofetch": "^1.3.3",
+    "fastify-plugin": "^4.5.1"
+  },
+  "devDependencies": {
+    "npm-upgrade": "^3.1.0"
+  }
+}

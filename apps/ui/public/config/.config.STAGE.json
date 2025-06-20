@@ -1,0 +1,11 @@
+{
+  "auth": {
+    "url": "https://ident.mt-stage.cdcr.ca.gov",
+    "realm": "vimo",
+    "clientId": "vimo-web-XXX"
+  },
+  "google": {
+    "googleMapKey": "XXXXXXXXXXXXXXXXXXXX"
+  },
+  "hostMapping": { "id": "stg", "favicon": "/faviconSTG.ico", "title": " STG", "color": "#ef4444" }
+}

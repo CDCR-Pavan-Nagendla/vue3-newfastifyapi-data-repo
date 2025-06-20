@@ -1,0 +1,198 @@
+#=============================
+## Test Server Env Settings
+#=============================
+#
+#=============================
+## Language & Timezone Settings
+#=============================
+LANG=en_US.UTF-8
+LC_ALL=en_US.UTF-8
+TZ=US/Pacific
+#
+#=============================
+## Harbor Image Repo settings
+#=============================
+# Harbor Repo Server
+#-------------------
+IMAGE_REPO_DOMAIN=fdctwebharbor.accounts.cdcr.ca.gov
+# Harbor Repo Credentials
+#------------------------
+#    Fill in Username and password in the root project .env file
+IMAGE_REPO_USER=
+IMAGE_REPO_PSWD=
+# Harbor Repo Folders & Version
+#------------------------------
+# App servers always default to eismt-dev
+IMAGE_ENV_APP=eismt-dev
+# Database servers always default to eismt-core
+IMAGE_ENV_CORE=eismt-core
+# Harbor MT Image Prefixes
+# --------------------------
+MT_CORE_REPO=${IMAGE_REPO_DOMAIN}/${IMAGE_ENV_CORE}/
+MT_APP_REPO=${IMAGE_REPO_DOMAIN}/${IMAGE_ENV_APP}/
+#
+#=============================
+## MT Server Listening Ports
+#=============================
+# Dev Listening Ports
+# ----------------------------
+MT_AUTH_PORT=3000
+MT_EIS_COMMON_PORT=32766
+#
+
+# App Registration settings
+# ----------------------------
+MT_APPREG_HOST=localhost
+MT_APPREG_BASEURL=http://${MT_APPREG_HOST}:${MT_AUTH_PORT}
+#
+#=============================
+## Local DB Server settings
+#=============================
+# General settings
+# ----------------
+APP_HOST=localhost
+DB_HEARTBEAT_SECS=900
+LOGGING_DRIVER=json-file
+#
+## Oracle Docker Server
+ORACLE_SVR_PORT=1521
+ORACLE_GUI_PORT=5500
+ORACLE_USER=system
+ORACLE_PASSWORD=Oradoc_db1
+ORACLE_CONNSTR=localhost:1521/ORCLPDB1.localdomain
+# ORACLE_CONNSTR=vcx1-scan.accounts.cdcr.ca.gov:1521/sodstest.vcx
+#
+## MS SQL Docker Server
+MSSQL_PORT=1433
+MSSQL_DB=master
+MSSQL_USER=SA
+MSSQL_PASSWORD=msSql2017@
+#
+## POSTGRES Server
+POSTGRESQL_ADMIN_PASSWORD=postgres
+POSTGRESQL_HOST=localhost
+POSTGRESQL_PORT=5432
+POSTGRESQL_USERNAME=postgres
+POSTGRESQL_PASSWORD=postgres
+POSTGRESQL_DATABASE_NAME=vimo
+POSTGRESQL_SCHEMA=public
+#
+## mySQL Server
+MYSQL_PORT=3306
+#
+#=============================
+## Auth Server Settings
+#=============================
+NODE_ENV=development
+AUTH_DOMAIN=https://apidev.cdcr.ca.gov
+PROXY_USER_AGENT=cdcr_midtier_api_auth
+AUTHACTIVE=false
+#
+## Debugging settings
+# =============================
+DEBUG=-*channels*,cdcr*,*feathersjs*,*feathers-permissions*,*feathers-sync*
+#DEBUG=-*channels*,-feathersjs/configuration,cdcr*,*feathers*express*,*feathers-permissions*,*feathers-sync*
+#DEBUG=cdcr*,*feathersjs*,*feathers-permissions*,*feathers-sync*,*feathers-distributed*
+DEBUG_COLORS=true
+DEBUG_HIDE_DATE=false
+DEBUG_SHOW_HIDDEN=false
+#
+## JWT Authentication
+# =============================
+JWT_SALT_SECRET=m4L65xpHaRavfc36c+vh26pdS6A=
+#
+## MiddleTier Mongo Server
+# =============================
+MTMONGO_SVR=localhost
+MTMONGO_PORT=27017
+MONGO_SVR=localhost
+MONGO_PORT=27017
+#
+# REDIS Settings
+# =============================
+REDIS_SVR=localhost
+REDIS_PORT=6379
+REDIS_SESSION_SECRET="o9i#q3#xNi!oqQc)kA!elNY5YIRW@+:A8fJ+C+Ec8f0S!7DW(PI+pLPH60Jhm##1"
+ENABLE_REDIS_CACHE_LOGGER=true
+# To enable redis caching, comment out the next line:
+DISABLE_REDIS_CACHE=true
+#
+## SOMS Oracle Settings
+# =============================
+SOMS_ORACLE_SVR_PORT=1521
+SOMS_ORACLE_GUI_PORT=5500
+#    Fill in Username and password in the root project .env file
+SOMS_ORACLE_USER=
+SOMS_ORACLE_PASSWORD=
+SOMS_ORACLE_CONNSTR=
+#
+# FEATHERS DISTRIBUTION CONFIGURATION
+# ===================================
+BASE_PORT=10000
+HIGHEST_PORT=65535
+PUBLICATION_DELAY=10000
+COMPONENT_DELAY=1000
+COTE_DELAY=1000
+#
+# FEATHERS HTTP DISTRIBUTED FEATURE FLAGS
+# =========================================
+#USE_FD=false
+#USE_FD_GATEWAY=false
+#FHD_SEND_TIMEOUT=30000
+#SERVICENAME=localhost
+#
+# SOMS WRAPPER CONFIGURATION
+# ===================================
+# (Test API)
+#    Fill in Username and password in the root project .env file
+SOMS_USERNAME=
+SOMS_PASSWORD=
+# (Test Auth via LAN)
+SOMS_CLIENTLOC=LAN
+SOMS_USE_PROXY=NO
+SOMS_AUTH_URL=
+SOMS_BASE_URL=
+# (Other Settings)
+SOMS_SHS=6a00e08c-536d-4b4c-9bca-ab8d953f9689
+SOMS_TIMEOUT_SECS=45
+SOMS_HEARTBEAT_SECS=60
+SOMS_COOKIE_EXPIRE_SECS=84600
+SOMS_SESSION_EXPIRE_SECS=600
+#
+# PHOTO VALIDATION CONFIGURATION
+# ===================================
+MT_PHOTO_VALIDATION_PORT=2222
+MT_PHOTO_VALIDATION_SVR=localhost
+MT_SOMSWRAPPER_HOST=localhost
+MT_SOMSWRAPPER_PORT=5792
+#
+# KEYCLOAK
+# ===================================
+KEYCLOAK_DISABLED=false
+KEYCLOAK_CREATE_ADMIN_USER=true
+KEYCLOAK_ENABLE_STATISTICS=true
+KEYCLOAK_ADMIN_USER=admin
+KEYCLOAK_ADMIN_PASSWORD=admin
+KEYCLOAK_DATABASE_NAME=keycloak
+KEYCLOAK_DATABASE_SCHEMA=keycloak
+KEYCLOAK_DATABASE_USER=keycloak
+KEYCLOAK_DATABASE_PASSWORD=keycloak
+KEYCLOAK_HTTP_RELATIVE_PATH=/auth
+KEYCLOAK_HOST_PORT=8070
+KEYCLOAK_HOST_URL=http://localhost
+KEYCLOAK_REALM_CLIENT_ID=vimo
+#    Fill in Username and password in the root project .env file
+KEYCLOAK_REALM_AZURE_CLIENT_ID=
+KEYCLOAK_REALM_AZURE_CLIENT_SECRET=
+#
+# NATS
+# ===================================
+NATS_SERVER_NAME=localhost
+NATS_CLIENT_PORT_NUMBER=4222
+NATS_CLUSTER_PORT_NUMBER=6222
+NATS_HTTP_PORT_NUMBER=8222
+NATS_ENABLE_AUTH=yes
+NATS_USERNAME=
+NATS_PASSWORD=
+SERVICE_BINDING_ROOT=./bindings
+NODE_TLS_REJECT_UNAUTHORIZED=0

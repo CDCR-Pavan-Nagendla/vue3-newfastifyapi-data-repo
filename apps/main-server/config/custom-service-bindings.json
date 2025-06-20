@@ -1,0 +1,46 @@
+{
+  "externalServices": {
+    "soms": {
+      "authKey": "SOMS_AUTHKEY",
+      "timeout": "SOMS_TIMEOUT",
+      "username": "SOMS_USERNAME"
+    }
+  },
+  "mongodb": {
+    "host": "MONGODB_HOST",
+    "protocol": "MONGODB_PROTOCOL",
+    "username": "MONGODB_USERNAME",
+    "password": "MONGODB_PASSWORD",
+    "database": "MONGODB_DATABASE",
+    "options": "MONGODB_OPTIONS"
+  },
+  "mssql": {
+    "host": "MSSQL_HOST",
+    "database": "MSSQL_DATABASE",
+    "dialect": "MSSQL_TYPE",
+    "dialectOptions": {
+      "options": {
+        "instanceName": "MSSQL_INSTANCE",
+        "authentication": {
+          "options": {
+            "domain": "MSSQL_DOMAIN",
+            "username": "MSSQL_USERNAME",
+            "password": "MSSQL_PASSWORD"
+          }
+        }
+      }
+    }
+  },
+  "redis": {
+    "host": "REDIS_HOST",
+    "port": "REDIS_PORT",
+    "password": "REDIS_PASSWORD"
+  },
+  "oracledb": {
+    "connection": {
+      "user": "ORACLEDB_USERNAME",
+      "password": "ORACLEDB_PASSWORD",
+      "connectString": "ORACLEDB_CONNECTIONSTRING"
+    }
+  }
+}

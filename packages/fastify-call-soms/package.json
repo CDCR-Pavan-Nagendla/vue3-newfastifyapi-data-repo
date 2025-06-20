@@ -1,0 +1,26 @@
+{
+  "name": "@cdcr/fastify-call-soms",
+  "version": "1.0.0",
+  "description": "fastify library to call SOMS APIs",
+  "main": "index.js",
+  "scripts": {
+    "npm-upgrade": "npx npm-upgrade"
+  },
+  "keywords": [
+    "fastify",
+    "soms",
+    "wrapper"
+  ],
+  "author": "mike.kirkland@cdcr.ca.gov",
+  "dependencies": {
+    "axios": "^1.7.2",
+    "fastify-plugin": "~4.5.1",
+    "http": "0.0.1-security",
+    "https": "^1.0.0",
+    "tough-cookie": "^4.1.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "npm-upgrade": "^3.1.0"
+  }
+}

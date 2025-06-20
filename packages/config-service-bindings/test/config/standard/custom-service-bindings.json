@@ -1,0 +1,14 @@
+{
+  "service-binding-1": {
+    "key-from-sb": "BINDING1_KEY-A"
+  },
+  "nested": {
+    "service-binding-2": {
+      "key-from-sb": "BINDING2_KEY-C"
+    }
+  },
+  "mixed": {
+    "key-from-sb-1": "BINDING1_KEY-B",
+    "key-from-sb-2": "BINDING2_KEY-D"
+  }
+}

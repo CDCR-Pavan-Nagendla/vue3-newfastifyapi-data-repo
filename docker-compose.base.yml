@@ -1,0 +1,152 @@
+services:
+  # REQUIRED SERVICES
+  #########################
+  #------------------
+  # Core Services
+  #------------------
+  redis:
+    image: ${MT_CORE_REPO}redis:latest
+    restart: unless-stopped
+    hostname: redis.local
+    # network_mode: host
+    # container_name: redis
+    environment:
+      - REDIS_AOF_ENABLED=no
+      - TZ=America/Los_Angeles
+    logging:
+      driver: json-file
+    healthcheck:
+      #test: ["CMD-SHELL", "echo 'auth ${REDIS_PASSWORD}\nping' | redis-cli | grep PONG"]
+      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+      start_period: 10s
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  mongodb:
+    # https://stackoverflow.com/questions/68392064/error-when-running-mongo-image-docker-entrypoint-sh-line-381
+    # image: bitnami/mongodb:4.4.15
+    image: ${MT_CORE_REPO}mongodb:latest
+    hostname: mongodb.local
+    # container_name: mongodb
+    # network_mode: host
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+      # - MONGODB_ROOT_USER=${MONGODB_ROOT_USER}
+      # - MONGODB_ROOT_PASSWORD=${MONGODB_ROOT_PASSWORD}
+      - MONGODB_SYSTEM_LOG_VERBOSITY=0
+      - TZ=America/Los_Angeles
+    logging:
+      driver: json-file
+    restart: unless-stopped
+  # jaeger:
+  #   image: jaegertracing/all-in-one:1.62.0
+  #   hostname: jaeger.local
+  #   # container_name: jaegar
+  #   environment:
+  #     - COLLECTOR_OTLP_ENABLED=true
+  #     - OTEL_TRACES_SAMPLER=always_off
+  #   ports:
+  #     - 16686:16686
+  #     - 4318:4318
+
+  # #########################
+  # # OPTIONAL SERVICES
+  # #########################
+  #------------------
+  # App Services
+  #------------------
+  # mt-eis-soms-wrapper:
+  #   image: ${MT_APP_REPO}mt-eis-soms-wrapper:latest
+  #   hostname: mt-eis-soms-wrapper.local
+  #   # container_name: 'mt-eis-soms-wrapper'
+  #   # network_mode: host
+  #   environment:
+  #     - APP_PORT=${MT_SOMSWRAPPER_PORT}
+  #     - ORACLE_SVR_PORT=${SOMS_ORACLE_SVR_PORT}
+  #     - ORACLE_GUI_PORT=${SOMS_ORACLE_GUI_PORT}
+  #     - ORACLE_USER=${SOMS_ORACLE_USER}
+  #     - ORACLE_PASSWORD=${SOMS_ORACLE_PASSWORD}
+  #     - ORACLE_CONNSTR=${SOMS_ORACLE_CONNSTR}
+  #     - SOMS_USERNAME=${SOMS_USERNAME}
+  #     - SOMS_PASSWORD=${SOMS_PASSWORD}
+  #     - MTMONGO_SVR=mongodb.local
+  #     - MTMONGO_PORT=27017
+  #     - MONGO_SVR=mongodb.local
+  #     - MONGO_PORT=27017
+  #     - REDIS_SVR=redis.local
+  #     - REDIS_PORT=6379
+  #     - AUTHACTIVE=false
+  #     - NODE_ENV=development
+  #     #- COTE_DISCOVERY_REDIS_URL=redis://redis.local:6379
+  #     - USE_FD=false
+  #     - SERVICENAME=localhost
+  #     - FHD_SEND_TIMEOUT=30000
+  #   logging:
+  #     driver: json-file
+  #   restart: unless-stopped
+  #------------------
+  # diphotovalidationapi:
+  #   image: ${MT_CORE_REPO}diphotovalidationapi:latest
+  #   hostname: diphotovalidationapi.local
+  #   # container_name: 'PhotoValidation'
+  #   logging:
+  #     driver: json-file
+  #   restart: unless-stopped
+  #
+  #------------------
+  # Local DB Servers
+  #------------------
+  # mssql:
+  #   image: ${MT_CORE_REPO}mssql:latest
+  #   hostname: mssql
+  #   # container_name: "mssql"
+  #   # network_mode: host
+  #   volumes:
+  #     - /var/local/db/mssql:/var/opt/mssql
+  #   environment:
+  #     - ACCEPT_EULA=Y
+  #     - MSSQL_PID=Standard
+  #     - MSSQL_TCP_PORT=${MSSQL_PORT}
+  #     - PATH=$PATH:/opt/mssql-tools/bin/
+  #     - SA_PASSWORD=${MSSQL_PASSWORD}
+  #     - TZ=America/Los_Angeles
+  #   logging:
+  #     driver: json-file
+  #   restart: unless-stopped
+
+  # mysql:
+  #   image: ${MT_CORE_REPO}mysql:latest
+  #   hostname: mysql
+  #   # container_name: "mysql"
+  #   # network_mode: host
+  #   volumes:
+  #     - /var/local/db/mysql:/bitnami/mysql \
+  #   environment:
+  #     - ALLOW_EMPTY_PASSWORD=yes
+  #     - MYSQL_PORT_NUMBER=${MYSQL_PORT}
+  #     - MYSQL_DATABASE=midtier
+  #     - TZ=America/Los_Angeles
+  #   logging:
+  #     driver: json-file
+  #   restart: unless-stopped
+
+  # oracle:
+  #   image: ${MT_CORE_REPO}oracle:latest
+  #   hostname: oracle
+  #   # container_name: "oracle"
+  #   # network_mode: host
+  #   ports:
+  #     - 0.0.0.0:${ORACLE_SVR_PORT}:${ORACLE_SVR_PORT}
+  #     - 0.0.0.0:${ORACLE_GUI_PORT}:${ORACLE_GUI_PORT}
+  #   volumes:
+  #     - /var/local/db/oracle:/ORCL
+  #   environment:
+  #     - DB_SID=ORCLCDB
+  #     - DB_PDB=ORCLPDB1
+  #     - DB_PASSWD=${ORACLE_PASSWORD}
+  #     - DB_DOMAIN=localdomain
+  #     - DB_MEMORY=2G
+  #     - TZ=America/Los_Angeles
+  #   logging:
+  #     driver: json-file
+  #   restart: unless-stopped

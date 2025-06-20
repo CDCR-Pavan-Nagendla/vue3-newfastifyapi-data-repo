@@ -1,0 +1,30 @@
+name: Deploy PROD - UI
+run-name: Deploy Prod - UI - ${{ inputs.imageVersion }}
+
+on:
+  # Ad-hoc request
+  workflow_dispatch:
+    inputs:
+      imageVersion:
+        description: 'Enter the image version (1.2.3.4)'
+        required: true
+  # Invoked by another workflow
+  workflow_call:
+    inputs:
+      imageVersion:
+        description: 'Image Version'
+        required: true
+        type: string
+
+jobs:
+  deploy:
+    name: ''
+    uses: CDCR-OMS-MT20-DEVOPS/cicd-templates/.github/workflows/T-deploy-image.yml@main
+    with:
+      imageName: vimo-ui
+      imageTag: ${{ inputs.imageVersion }}
+      serviceName: vimo-ui
+      productName: vimo
+      releaseEnv: prod
+    secrets:
+      accessToken: ${{ secrets.WORKFLOW_ACCESS_TOKEN }}

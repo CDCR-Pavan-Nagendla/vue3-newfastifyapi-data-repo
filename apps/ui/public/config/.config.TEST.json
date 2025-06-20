@@ -1,0 +1,11 @@
+{
+  "auth": {
+    "url": "https://ident.mt-test.cdcr.ca.gov",
+    "realm": "vimo",
+    "clientId": "vimo-web-test"
+  },
+  "google": {
+    "googleMapKey": "XXXXXXXXXXXXXXXXXXXX"
+  },
+  "hostMapping": { "id": "test", "favicon": "/faviconUAT.ico", "title": " TEST", "color": "#FF9720" }
+}

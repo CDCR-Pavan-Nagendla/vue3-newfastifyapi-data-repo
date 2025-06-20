@@ -1,0 +1,54 @@
+services:
+  redis-dev:
+    extends:
+      file: docker-compose.base.yml
+      service: redis
+    volumes:
+      - ./docker-data/db/redis:/bitnami/redis/data
+    ports:
+      - ${REDIS_PORT}:6379
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+      #- REDIS_PASSWORD=${REDIS_PASSWORD}
+  mongodb-dev:
+    extends:
+      file: docker-compose.base.yml
+      service: mongodb
+    ports:
+      - ${MONGO_PORT}:27017
+    environment:
+#      - MONGODB_ROOT_USER=${MONGODB_ROOT_USER}
+#      - MONGODB_ROOT_PASSWORD=${MONGODB_ROOT_PASSWORD}
+#      - MONGODB_USERNAME=${MONGODB_USERNAME}
+#      - MONGODB_PASSWORD=${MONGODB_PASSWORD}
+#      - MONGODB_DATABASE=${MONGODB_DATABASE}
+    volumes:
+      - ./docker-data/db/mongodb:/bitnami/mongodb
+  # jaeger-dev:
+  #   extends:
+  #     file: docker-compose.base.yml
+  #     service: jaeger
+
+  # mt-eis-soms-wrapper-dev:
+  #   extends:
+  #     file: docker-compose.base.yml
+  #     service: mt-eis-soms-wrapper
+  #   env_file: ${svcEnvFile}
+  #   ports:
+  #     - ${MT_SOMSWRAPPER_PORT}:${MT_SOMSWRAPPER_PORT}
+  #   #  - ${MT_SOMSWRAPPER_PORT}
+  #   depends_on:
+  #     - redis-dev
+  #     - mongodb-dev
+  #     #- mt-auth-dev
+  # diphotovalidationapi-dev:
+  #   extends:
+  #     file: docker-compose.base.yml
+  #     service: diphotovalidationapi
+  #   env_file: ${svcEnvFile}
+  #   depends_on:
+  #     - redis-dev
+  #     - mongodb-dev
+  #     #- mt-auth-dev
+  #   ports:
+  #     - ${MT_PHOTO_VALIDATION_PORT}:80

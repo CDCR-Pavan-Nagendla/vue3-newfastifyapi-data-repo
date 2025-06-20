@@ -1,0 +1,1 @@
+# @cdcr/config-service-bindings

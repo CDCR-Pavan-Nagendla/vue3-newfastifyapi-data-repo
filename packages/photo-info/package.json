@@ -1,0 +1,27 @@
+{
+  "name": "photo-info",
+  "version": "1.0.0",
+  "description": "various functions to work with photos",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "npm-upgrade": "npx npm-upgrade"
+  },
+  "keywords": [
+    "photo",
+    "resize"
+  ],
+  "author": "cdcr <cdcr@cdcr.ca.gov>",
+  "license": "MIT",
+  "dependencies": {
+    "lzbase62": "^2.0.0",
+    "jimp": "0.22.12"
+  },
+  "devDependencies": {
+    "@types/lzbase62": "^2.0.3",
+    "@types/node": "^22.5.0",
+    "npm-upgrade": "^3.1.0",
+    "typescript": "^5.3.3"
+  }
+}

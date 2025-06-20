@@ -1,0 +1,21 @@
+{
+  "setting1": {
+    "value1": "value1"
+  },
+  "service-binding-1": {
+    "key-from-default": "key",
+    "key-from-env": null,
+    "key-from-sb": null
+  },
+  "nested": {
+    "service-binding-2": {
+      "key-from-default": "key",
+      "key-from-env": null,
+      "key-from-sb": null
+    }
+  },
+  "mixed": {
+    "key-from-sb-1": null,
+    "key-from-sb-2": null
+  }
+}

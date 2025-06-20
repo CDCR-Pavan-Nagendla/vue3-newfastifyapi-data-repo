@@ -1,0 +1,23 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "GitHub.vscode-pull-request-github",
+    "yoavbls.pretty-ts-errors",
+    "formulahendry.auto-close-tag",
+    "formulahendry.auto-rename-tag",
+    "aaron-bond.better-comments",
+    "naumovs.color-highlight",
+    "adam-bender.commit-message-editor",
+    "ms-azuretools.vscode-docker",
+    "mhutchie.git-graph",
+    "michelemelluso.gitignore",
+    "eamodio.gitlens",
+    "christian-kohler.npm-intellisense",
+    "folke.vscode-monorepo-workspace",
+    "wayou.vscode-todo-highlight",
+    "ambooth.git-rename",
+    "Vue.volar"
+  ],
+  "unwantedRecommendations": ["octref.vetur"]
+}

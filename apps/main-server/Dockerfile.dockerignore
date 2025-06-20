@@ -1,0 +1,24 @@
+# Ignore all apps except for main server
+apps
+!apps/main-server
+
+# Ignore all config files except default
+apps/server/config
+!apps/server/config/custom-environment-variables.json
+!apps/server/config/default.json
+
+.github
+cypress
+keycloak
+scripts
+
+env.sample
+
+**/.git
+**/.gitignore
+**/.env
+**/*.md
+
+**/.vscode
+**/node_modules
+**/.nx

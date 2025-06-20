@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{"name": "app/server", "path": "apps/server-main"},
+		{"name": "app/UI","path": "apps/ui"}
+	],
+	"settings": {
+    "files.exclude": {
+      "node_modules/": true,
+      "packages/": true
+    },
+  }
+}

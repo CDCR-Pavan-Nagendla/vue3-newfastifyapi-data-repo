@@ -1,0 +1,24 @@
+{
+  "name": "fastify-logger-config",
+  "version": "1.0.0",
+  "description": "fastify logger configuration",
+  "main": "index.js",
+  "scripts": {
+    "npm-upgrade": "npx npm-upgrade"
+  },
+  "keywords": [
+    "fastify",
+    "logger",
+    "config"
+  ],
+  "author": "cdcr <cdcr@cdcr.ca.gov>",
+  "license": "MIT",
+  "dependencies": {
+    "config": "^3.3.9",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/config": "^3.3.3",
+    "npm-upgrade": "^3.1.0"
+  }
+}

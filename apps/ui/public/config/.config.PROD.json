@@ -1,0 +1,10 @@
+{
+  "auth": {
+    "url": "https://ident.mt.cdcr.ca.gov",
+    "realm": "vimo",
+    "clientId": "vimo-web"
+  },
+  "google": {
+    "googleMapKey": "XXXXXXXXXXXXXXXXXXXX"
+  }
+}

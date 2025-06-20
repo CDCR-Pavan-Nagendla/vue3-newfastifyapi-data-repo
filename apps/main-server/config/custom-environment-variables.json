@@ -1,0 +1,46 @@
+{
+  "server": {
+    "host": "SERVER_HOST",
+    "port": "SERVER_PORT"
+  },
+  "externalServices": {
+    "soms": {
+      "authUrl": "SOMS_AUTHURL",
+      "baseUrl": "SOMS_BASEURL",
+      "timeout": "SOMS_TIMEOUT"
+    },
+    "nistphotovalidation": {
+      "url": "MT_PHOTO_VALIDATION_URL"
+    }
+  },
+  "mssql": {
+    "schema": "MSSQL_DB_SCHEMA",
+    "dialectOptions": {
+      "options": {
+        "authentication": {
+          "type": "MSSQL_AUTH_TYPE"
+        }
+      }
+    }
+  },
+  "oracledb": {
+    "connection": {
+      "user": "SOMS_ORACLE_USER",
+      "password": "SOMS_ORACLE_PASSWORD",
+      "connectString": "SOMS_ORACLE_CONNSTR"
+    },
+    "ldLibraryPath": "LD_LIBRARY_PATH"
+  },
+  "runtimeInfo": {
+    "namespace": "MT_20_NAMESPACE",
+    "podID": "MT_20_POD_ID",
+    "podIP": "MT_20_POD_IP",
+    "hostIP": "MT_20_HOST_IP",
+    "nodeName": "MT_20_NODENAME",
+    "podName": "MT_20_PODNAME",
+    "cluster": "MT_20_CLUSTER"
+  },
+  "keycloak": {
+    "url": "KEYCLOAK_AUTH_URL"
+  }
+}

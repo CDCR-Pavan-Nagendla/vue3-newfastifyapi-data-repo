@@ -1,0 +1,119 @@
+{
+  "paginate": {
+    "default": 10,
+    "max": 500,
+    "max1000": 1000
+  },
+  "app": {
+    "node_env": "development",
+    "port": 8080,
+    "closeWithGraceDelay": 500,
+    "logLevel": "debug",
+    "bodyLimit": 60485760,
+    "pluginTimeout": 40000,
+    "requestTimeout": 60000
+  },
+  "cacheControl": {
+    "clientprofile": {
+      "maxAge": 86400
+    },
+    "me": {
+      "maxAge": 0
+    },
+    "users": {
+      "maxAge": 0
+    }
+  },
+  "externalServices": {
+    "soms": {
+      "authUrl": "https://tst2-osb-vip.accounts.cdcr.ca.gov/eomis/rest/puma/v1/Authentication/key",
+      "authKey": "",
+      "timeout": 30000,
+      "username": "",
+      "baseUrl": "https://tst2-osb-vip.accounts.cdcr.ca.gov/eomis/rest"
+    }
+  },
+  "runtimeInfo": {
+    "namespace": "",
+    "podID": "",
+    "podIP": "",
+    "hostIP": "",
+    "nodeName": "",
+    "podName": "",
+    "cluster": ""
+  },
+  "mongodb": {
+    "host": "localhost",
+    "port": "27017",
+    "database": "app_name",
+    "forceClose": true
+  },
+  "redis": {
+    "host": "localhost",
+    "port": "6379",
+    "password": "",
+    "db": 0
+  },
+  "oracledb": {
+    "connection": {
+      "user": "",
+      "password": "",
+      "connectString": "vxx1-scan.accounts.cdcr.ca.gov:1521/svc_somstest2.vxx"
+    },
+    "pool": {
+      "min": 6,
+      "max": 6
+    },
+    "connTimeout": 60000,
+    "errorOnConcurrentExecute": false,
+    "createPoolTimeout": 60000,
+    "getConnectionTimeout": 60000
+  },
+
+  "mssql": {
+    "host": "",
+    "schema": "",
+    "database": "",
+    "dialect": "mssql",
+    "timezone": "America/Los_Angeles",
+    "logging": false,
+    "db_heartbeat_secs": "15",
+    "define": {
+      "freezeTableName": true
+    },
+    "query": {
+      "raw": true,
+      "logging": false,
+      "type": "SELECT"
+    },
+    "isolationLevel": "READ COMMITTED",
+    "pool": {
+      "min": "8",
+      "max": "8",
+      "idle": "30000",
+      "acquire": "60000"
+    },
+    "dialectOptions": {
+      "options": {
+        "instanceName": "SHARED",
+        "useUTC": false,
+        "encrypt": false,
+        "connectionRetryTimeout": "30000",
+        "connectionTimeout": "30000",
+        "requestTimeout": "15000",
+        "authentication": {
+          "type": "",
+          "options": {
+            "domain": "",
+            "username": "",
+            "password": ""
+          }
+        }
+      }
+    }
+  },
+  "keycloak": {
+    "url": "https://ident.mt-dev.cdcr.ca.gov/realms/vimo/protocol/openid-connect/certs",
+    "noAuthRoutes": ["/example/v1", "/health/v1"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "app": {
+    "node_env": "production",
+    "logLevel": "debug"
+  },
+  "oracledb": {
+    "errorOnConcurrentExecute": true
+  }
+}

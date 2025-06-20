@@ -1,0 +1,33 @@
+{
+  "tasksRunnerOptions": {
+    "default": {
+      "runner": "nx/tasks-runners/default",
+      "options": {
+        "cacheableOperations": [
+          "build",
+          "mocha",
+          "vite",
+          "test",
+          "test:unit",
+          "test:unit:dev",
+          "test:e2e",
+          "test:e2e:dev",
+          "build-only",
+          "lint"
+        ]
+      }
+    }
+  },
+  "targetDefaults": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["{projectRoot}/lib", "{projectRoot}/dist"]
+    },
+    "build-only": {
+      "outputs": ["{projectRoot}/lib", "{projectRoot}/dist"]
+    }
+  },
+  "affected": {
+    "defaultBase": "main"
+  }
+}

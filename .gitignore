@@ -1,0 +1,29 @@
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+dist
+dist-ssr
+coverage
+*.local
+
+# Local env files
+.env
+.env.*
+!.env.example
+docker-data
+temp_env
+scripts/init-postgres-database.sql
+.nx
+scripts/certs
+/oracle_instaclient
+.tap
+__pycache__
+apps/main-server/bindings

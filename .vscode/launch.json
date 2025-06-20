@@ -1,0 +1,41 @@
+{
+	// Use IntelliSense to learn about possible attributes.
+	// Hover to view descriptions of existing attributes.
+	// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+	"version": "0.2.0",
+	"configurations": [
+    {
+      "name": "Launch Edge",
+      "request": "launch",
+      "type": "msedge",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/apps/ui",
+    },
+		{
+      "type": "node",
+      "request": "launch",
+      "name": "Launch Main Server",
+      "skipFiles": ["<node_internals>/**"],
+      "program": "./server.js",
+      "outputCapture": "std",
+			"cwd": "${workspaceFolder}/apps/main-server",
+      "env": {
+        "NODE_ENV": "development",
+      },
+      "envFile": "${workspaceFolder}/scripts/temp_env"
+    },
+		{
+      "type": "node",
+      "request": "launch",
+      "name": "Keycloak Configuration",
+      "skipFiles": ["<node_internals>/**"],
+      "program": "./src/index.js",
+      "outputCapture": "std",
+			"cwd": "${workspaceFolder}/packages/keycloak",
+      "env": {
+        "NODE_ENV": "development",
+      },
+      "envFile": "${workspaceFolder}/scripts/temp_env"
+    }
+	]
+}

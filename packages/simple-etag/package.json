@@ -1,0 +1,19 @@
+{
+  "name": "simple-etag",
+  "version": "1.0.0",
+  "description": "caculates the hash value to be used as an etag",
+  "main": "index.js",
+  "scripts": {
+    "npm-upgrade": "npx npm-upgrade"
+  },
+  "keywords": [
+    "fetch",
+    "timeout"
+  ],
+  "author": "cdcr <cdcr@cdcr.ca.gov>",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "npm-upgrade": "^3.1.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "fastify-jwks-jwt-verify",
+  "version": "1.0.0",
+  "description": "fastify add-in to verify JWT tokens using their jwks",
+  "main": "index.js",
+  "scripts": {
+    "npm-upgrade": "npx npm-upgrade"
+  },
+  "keywords": [
+    "fastify",
+    "jwt",
+    "jwks",
+    "verify"
+  ],
+  "author": "cdcr <cdcr@cdcr.ca.gov>",
+  "license": "MIT",
+  "dependencies": {
+    "fastify-plugin": "~4.5.1",
+    "jose": "^5.2.2"
+  },
+  "devDependencies": {
+    "npm-upgrade": "^3.1.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "service-binding-1": {
+    "key-from-env": "SB1_ENV"
+  },
+  "nested": {
+    "service-binding-2": {
+      "key-from-env": "SB2_ENV"
+    }
+  }
+}
