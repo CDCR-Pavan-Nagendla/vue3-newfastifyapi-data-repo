@@ -8,6 +8,11 @@ export default {
   // 4.) Update theme color based on color themes in app.vue. Feel free to customize theme color. App.vue controls light and dark modes. Theme color entered here controls
   //     controls color in the layout.js composable.
   // 5.) Update the app icon by creating an svg file and replace logo.svg in the ui/public folder.
+  // 6.) Before starting docker servers for the first time, cd into the root scripts folder and run the setup_db_folders.sh script. This will setup the mongo db folders.
+  //     This only needs to be done once before starting up the app for the first time.
+  // 7.) After logging into the UI for the first time, you will need to manually update your mongo user record to include the user roles of System Admin and User. To do this
+  //     add an the following objects to the roles array {value: "admin", label: "System Administrator"} and {value: "user", label: "User"}. Reload the page for the new
+  //     roles to take affect.
 
   // To start up docker servers (i.e. mongo, redis, etc.), in terminal from the root => pnpm start-servers (to stop all servers => pnpm stop-servers)
   // To start up main-server either run main-server in debug mode (best for troubleshooting) or in terminal cd into main-server => pnpm dev
