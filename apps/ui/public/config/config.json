@@ -4,8 +4,5 @@
     "realm": "vimo",
     "clientId": "vimo-web-dev"
   },
-  "google": {
-    "googleMapKey": "AIzaSyAalR1vAg2MEhOj5shI3KlD4so-sHezPwM"
-  },
   "hostMapping": { "id": "loc", "favicon": "/faviconLOC.ico", "title": " LOC", "color": "#FFFF00" }
 }
