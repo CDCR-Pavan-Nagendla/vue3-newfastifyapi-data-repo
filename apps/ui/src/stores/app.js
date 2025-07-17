@@ -3,12 +3,12 @@
  * Tracks app layout state.
  *
  */
-import { useRouter } from 'vue-router';
+// import { useRouter } from 'vue-router';
 import { computed, ref } from 'vue';
 import { useWindowSize } from '@vueuse/core';
 
 export const useAppStore = defineStore('app', () => {
-  const router = useRouter();
+  // const router = useRouter();
 
   //STATE *********************************************************************
   const config = ref({});
@@ -28,9 +28,11 @@ export const useAppStore = defineStore('app', () => {
     currentLink: '/',
     toLink: '/',
   });
-  const screen = reactive({
+  const screen = ref({
     width: 0,
     height: 0,
+    isMobileWidth: 991, // keep in sync with scss $mobile-breakpoint
+    isMobile: computed(() => window.innerWidth < screen.value.isMobileWidth),
   });
 
   const appVersion = import.meta.env.VITE_APP_VERSION;
@@ -43,14 +45,14 @@ export const useAppStore = defineStore('app', () => {
   });
 
   //GETTERS *******************************************************************
-  const hasScreenWidth = computed(() => !!screen.width); // Important: We don't immediately have the screen width and so cannot determine web v mobile view right away
+  const hasScreenWidth = computed(() => !!screen.value.width); // Important: We don't immediately have the screen width and so cannot determine web v mobile view right away
 
-  const screenWidthPixels = computed(() => `${screen.width}px`);
+  const screenWidthPixels = computed(() => `${screen.value.width}px`);
 
   //ACTIONS *******************************************************************
   function doRoute(newroute) {
     console.log('doRoute | newroute:', newroute);
-    router.push(newroute);
+    this.router.push({ path: newroute, replace: true });
   }
 
   function setConfig(appConfig) {

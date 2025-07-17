@@ -5,13 +5,15 @@ import PrimeVue from 'primevue/config';
 import ConfirmationService from 'primevue/confirmationservice';
 import ToastService from 'primevue/toastservice';
 import { initializeRouter } from '@/router/index.js';
-import { createPinia } from 'pinia';
+import { createPinia, storeToRefs } from 'pinia';
 import useAppStoreReady from '@/composables/useAppStoreReady';
 import '@/assets/styles.scss';
 import { useAppStore } from './stores/app';
 import KeyCloakService from '@/security/keycloakService';
 import { apiFetch } from '@/fetchClient';
 import { useUserInfoStore } from './stores/userInfo';
+import { useUserPreferenceStore } from './stores/userPreference';
+import { useLayout } from '@/layout/composables/layout';
 
 // let keycloakInstance;
 
@@ -32,9 +34,6 @@ const loadConfig = async () => {
 const renderApp = async () => {
   const app = createApp(App);
   const pinia = createPinia();
-  pinia.use(({ store }) => {
-    store.router = markRaw(initializeRouter());
-  });
 
   app.use(PrimeVue, {
     theme: {
@@ -47,7 +46,10 @@ const renderApp = async () => {
   app.use(ToastService);
   app.use(ConfirmationService);
   app.use(pinia);
-  app.use(initializeRouter());
+  pinia.use(async ({ store }) => {
+    store.router = await markRaw(initializeRouter());
+  });
+  // app.use(initializeRouter());
   const { appStoreReady } = useAppStoreReady();
 
   // Make Keycloak instance globally available
@@ -63,6 +65,7 @@ const renderApp = async () => {
         await config.setConfig(appConfig);
 
         const { getMyInfo } = useUserInfoStore();
+        const { saveToMongo, getUserPrefs } = useUserPreferenceStore();
         const userRec = await getMyInfo();
         const { keycloakUser, user } = storeToRefs(useUserInfoStore());
         keycloakUser.value.isLoggedIn = true;
@@ -112,6 +115,31 @@ const renderApp = async () => {
           console.warn('User is not logged in');
         }
 
+        // Load user preferences
+        await getUserPrefs(userRec.username);
+        const { userPreferences } = storeToRefs(useUserPreferenceStore());
+
+        // Save default prefs if none exist
+        if (!userPreferences.value) {
+          await saveToMongo();
+        } else {
+          // Set user screen prefs
+          const { screen } = storeToRefs(useAppStore());
+          const { layoutConfig, layoutState } = useLayout();
+          layoutState.staticMenuDesktopInactive = screen.value.isMobile
+            ? userPreferences.value.preferences?.mobile?.leftMenuClosed
+            : userPreferences.value.preferences?.desktop?.leftMenuClosed;
+          layoutConfig.darkTheme = screen.value.isMobile
+            ? userPreferences.value.preferences?.mobile?.darkTheme
+            : userPreferences.value.preferences?.desktop?.darkTheme;
+
+          if (layoutConfig.darkTheme) document.documentElement.classList.toggle('app-dark');
+        }
+
+        pinia.use(async ({ store }) => {
+          store.router = await markRaw(initializeRouter());
+        });
+        app.use(initializeRouter());
         app.mount('#app');
       }
     },
