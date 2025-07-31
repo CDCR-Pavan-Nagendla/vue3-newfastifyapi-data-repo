@@ -71,6 +71,6 @@ async function plugin(fastify, options) {
 }
 
 module.exports = fp(plugin, {
-  fastify: '4.x',
+  fastify: '5.x',
   name: 'fastify-jwks-jwt-verify',
 });
