@@ -407,7 +407,7 @@ importers:
     dependencies:
       axios:
         specifier: ^1.7.2
-        version: 1.11.0(debug@4.4.1)
+        version: 1.11.0
       fastify-plugin:
         specifier: ~5.0.1
         version: 5.0.1
@@ -460,8 +460,8 @@ importers:
   packages/fastify-nats-client:
     dependencies:
       fastify-plugin:
-        specifier: ^4.5.1
-        version: 4.5.1
+        specifier: ^5.0.1
+        version: 5.0.1
       nats:
         specifier: ^2.18.0
         version: 2.29.3
@@ -7090,6 +7090,7 @@ packages:
   source-map@0.8.0-beta.0:
     resolution: {integrity: sha512-2ymg6oRBpebeZi9UUNsgQ89bhx01TcTkmNTGnNO88imTmbSgy4nfujrgVEFKWpMTEGA11EDkTt7mqObTPdigIA==}
     engines: {node: '>= 8'}
+    deprecated: The work that was done in this beta branch won't be included in future versions
 
   sourcemap-codec@1.4.8:
     resolution: {integrity: sha512-9NykojV5Uih4lgo5So5dtw+f0JgJX30KCNI8gwhz2J9A15wD0Ml6tjHKwf6fTSa6fAdVBdZeNOs9eJ71qCk8vA==}
@@ -11218,7 +11219,7 @@ snapshots:
       '@vueuse/shared': 10.11.1(vue@3.5.18(typescript@5.8.3))
       vue-demi: 0.14.10(vue@3.5.18(typescript@5.8.3))
     optionalDependencies:
-      axios: 1.11.0(debug@4.4.1)
+      axios: 1.11.0
       jwt-decode: 4.0.0
       sortablejs: 1.15.6
     transitivePeerDependencies:
@@ -11480,6 +11481,14 @@ snapshots:
 
   aws4@1.13.2: {}
 
+  axios@1.11.0:
+    dependencies:
+      follow-redirects: 1.15.9(debug@4.3.7)
+      form-data: 4.0.4
+      proxy-from-env: 1.1.0
+    transitivePeerDependencies:
+      - debug
+
   axios@1.11.0(debug@4.4.1):
     dependencies:
       follow-redirects: 1.15.9(debug@4.4.1)
@@ -11732,7 +11741,7 @@ snapshots:
 
   centra@2.7.0:
     dependencies:
-      follow-redirects: 1.15.9(debug@4.4.1)
+      follow-redirects: 1.15.9(debug@4.3.7)
     transitivePeerDependencies:
       - debug
 
@@ -14558,7 +14567,7 @@ snapshots:
       '@yarnpkg/lockfile': 1.1.0
       '@yarnpkg/parsers': 3.0.0-rc.46
       '@zkochan/js-yaml': 0.0.6
-      axios: 1.11.0(debug@4.4.1)
+      axios: 1.11.0
       chalk: 4.1.2
       cli-cursor: 3.1.0
       cli-spinners: 2.6.1
