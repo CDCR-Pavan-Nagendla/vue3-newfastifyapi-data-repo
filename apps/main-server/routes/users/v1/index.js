@@ -24,7 +24,7 @@ module.exports = async function (fastify, opts) {
     }
   });
 
-  // Search with query parmas for  records
+  // Search with query params for records
   //==============================================================================================================
 
   fastify.get('/', async function (request, reply) {

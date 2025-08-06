@@ -3,6 +3,7 @@ import { storeToRefs } from 'pinia';
 import { createRouter, createWebHistory } from 'vue-router';
 import KeyCloakService from '@/security/keycloakService';
 import { useAppStore } from '@/stores/app';
+import { useUserInfoStore } from '@/stores/userInfo';
 
 let router;
 
@@ -200,8 +201,16 @@ const initializeRouter = () => {
   // Check to see if user is logged in before each route
   router.beforeEach(async (to, from, next) => {
     const { config } = storeToRefs(useAppStore());
+    const { user } = storeToRefs(useUserInfoStore());
+
     if (KeyCloakService.GetAccesToken) {
-      next();
+      const userRoles = user.value?.roles?.map((role) => role.value) || [];
+      if (to.name !== 'accessDenied' && (!userRoles.length || !userRoles.includes('user'))) {
+        // Redirect to access denied
+        return next({ name: 'accessDenied' });
+      } else {
+        next();
+      }
     } else {
       KeyCloakService.CallLogin(config.value.auth, next(), console.log('Login Failed'));
     }

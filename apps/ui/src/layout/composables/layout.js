@@ -1,5 +1,6 @@
 import { computed, reactive } from 'vue';
 import app from '@/config/myApp.js';
+import { useAppStore } from '@/stores/app';
 
 const layoutConfig = reactive({
   preset: 'Nora',
@@ -34,18 +35,25 @@ export function useLayout() {
     document.startViewTransition(() => executeDarkModeToggle(event));
   };
 
-  const executeDarkModeToggle = () => {
+  const executeDarkModeToggle = async () => {
     layoutConfig.darkTheme = !layoutConfig.darkTheme;
     document.documentElement.classList.toggle('app-dark');
+
+    const { saveToMongo, userPreferences } = useUserPreferenceStore();
+    await saveToMongo(userPreferences._id, { darkTheme: layoutConfig.darkTheme });
   };
 
-  const toggleMenu = () => {
+  const toggleMenu = async () => {
+    const { screen } = useAppStore();
     if (layoutConfig.menuMode === 'overlay') {
       layoutState.overlayMenuActive = !layoutState.overlayMenuActive;
     }
 
-    if (window.innerWidth > 991) {
+    if (window.innerWidth > screen.isMobileWidth) {
       layoutState.staticMenuDesktopInactive = !layoutState.staticMenuDesktopInactive;
+
+      const { saveToMongo, userPreferences } = useUserPreferenceStore();
+      await saveToMongo(userPreferences._id, { leftMenuClosed: layoutState.staticMenuDesktopInactive });
     } else {
       layoutState.staticMenuMobileActive = !layoutState.staticMenuMobileActive;
     }
