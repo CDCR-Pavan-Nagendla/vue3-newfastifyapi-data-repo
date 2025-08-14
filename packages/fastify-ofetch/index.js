@@ -54,6 +54,6 @@ async function plugin(fastify, opts) {
 }
 
 module.exports = fp(plugin, {
-  fastify: '4.x',
+  fastify: '5.x',
   name: 'fastify-ofetch',
 });

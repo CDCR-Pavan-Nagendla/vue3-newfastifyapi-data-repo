@@ -31,11 +31,11 @@
     "npm-upgrade": "npx npm-upgrade"
   },
   "dependencies": {
-    "fastify-plugin": "^4.5.1",
+    "fastify-plugin": "^5.0.1",
     "nats": "^2.18.0"
   },
   "devDependencies": {
-    "fastify": "^4.25.2",
+    "fastify": "^5.4.0",
     "jsdoc": "^4.0.2",
     "npm-upgrade": "^3.1.0",
     "standard": "^17.1.0",
