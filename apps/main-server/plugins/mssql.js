@@ -123,7 +123,19 @@ module.exports = fp(async function (fastify, opts) {
     }
   );
 
-  fastify.decorate('mssqlClient', { clientMssql: dbMssql, models: { DocUpload: DocUpload, Episode: Episode } });
+  const StaffAssignment = dbMssql.define(
+    'StaffAssignment',
+    {},
+    {
+      tableName: 'StaffAssignment',
+      timestamps: false,
+    }
+  );
+
+  fastify.decorate('mssqlClient', {
+    clientMssql: dbMssql,
+    models: { DocUpload: DocUpload, Episode: Episode, StaffAssignment: StaffAssignment },
+  });
 
   // Connection test - perform a fast server query
   let mssql = {

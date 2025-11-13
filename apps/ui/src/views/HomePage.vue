@@ -1,5 +1,7 @@
 <script setup>
 import { apiFetch } from '@/fetchClient';
+import { onMounted } from 'vue';
+import { ref } from 'vue';
 
 const somsData = ref({});
 const { loading } = storeToRefs(useAppStore());
@@ -7,6 +9,13 @@ const { keycloakUser } = storeToRefs(useUserInfoStore());
 const { getMyInfo } = useUserInfoStore();
 const cdcrNumberSearch = ref('');
 const sqlData = ref();
+const sqlDataClient = ref();
+const selectedUser = ref(null);
+
+const handleUserSelect = (event) => {
+  const user = event.value;
+  getClientList(user.UserID);
+};
 
 async function getMe() {
   await getMyInfo();
@@ -30,18 +39,18 @@ async function getSomsInfo() {
   }
 }
 
-async function getSqlData() {
+async function getPatsUsers() {
   try {
     loading.value.message = 'Getting SQL info...';
     loading.value.isLoading = true;
-    const cdcrNumber = 'BS0664';
-    const res = await apiFetch.get(`/mssqlexample/v1/${cdcrNumber.toUpperCase()}`, {
+    const StaffID = 1;
+    const res = await apiFetch.get(`/patsusers/v1/${StaffID}`, {
       timeout: 10000,
       cache: 'reload',
-      query: { a: 'getSqlData' },
+      query: { a: 'getPatsUsers' },
     });
-    console.log('SQL Data', res[0]);
-    sqlData.value = res[0];
+    console.log('SQL Data', res);
+    sqlData.value = res?.data;
   } catch (error) {
     loading.value.isLoading = false;
     console.error('Error fetching user info:', error);
@@ -49,6 +58,96 @@ async function getSqlData() {
     loading.value.isLoading = false;
   }
 }
+
+async function getAppointments() {
+  try {
+    loading.value.message = 'Getting SQL info...';
+    loading.value.isLoading = true;
+    const StaffID = 1;
+    const res = await apiFetch.get(`/appointments/v1/${StaffID}`, {
+      timeout: 10000,
+      cache: 'reload',
+      query: { a: 'getAppointments' },
+    });
+    console.log('SQL Data', res);
+    sqlData.value = res?.data;
+  } catch (error) {
+    loading.value.isLoading = false;
+    console.error('Error fetching user info:', error);
+  } finally {
+    loading.value.isLoading = false;
+  }
+}
+
+// async function getSqlData() {
+//   try {
+//     loading.value.message = 'Getting SQL info...';
+//     loading.value.isLoading = true;
+//     const cdcrNumber = 'AA2351';
+//     const res = await apiFetch.get(`/assignments/v1/${cdcrNumber}`, {
+//       timeout: 10000,
+//       cache: 'reload',
+//       query: { a: 'getPatsUsers' },
+//     });
+//     console.log('SQL Data', res);
+//     sqlData.value = res?.data;
+//   } catch (error) {
+//     loading.value.isLoading = false;
+//     console.error('Error fetching user info:', error);
+//   } finally {
+//     loading.value.isLoading = false;
+//   }
+// }
+
+async function getClientAssign() {
+  try {
+    loading.value.message = 'Getting SQL info...';
+    loading.value.isLoading = true;
+    const cdcrNumber = 'AU2444';
+    const res = await apiFetch.get(`/assignments/v1/${cdcrNumber}`, {
+      timeout: 10000,
+      cache: 'reload',
+      query: { a: 'getSqlData' },
+    });
+    // const StaffID = 1467;
+    // const res = await apiFetch.get(`/clientlist/v1/${userID}`, {
+    //   timeout: 10000,
+    //   cache: 'reload',
+    //   query: { a: 'getSqlData' },
+    // });
+    console.log('SQL Data', res);
+    sqlDataClient.value = res?.data;
+  } catch (error) {
+    loading.value.isLoading = false;
+    console.error('Error fetching user info:', error);
+  } finally {
+    loading.value.isLoading = false;
+  }
+}
+
+async function getClientList(userID) {
+  try {
+    loading.value.message = 'Getting SQL info...';
+    loading.value.isLoading = true;
+    const res = await apiFetch.get(`/clientlist/v1/${userID}`, {
+      timeout: 10000,
+      cache: 'reload',
+      query: { a: 'getSqlData' },
+    });
+    console.log('SQL Data', res);
+    sqlDataClient.value = res?.data;
+  } catch (error) {
+    loading.value.isLoading = false;
+    console.error('Error fetching user info:', error);
+  } finally {
+    loading.value.isLoading = false;
+  }
+}
+
+onMounted(() => {
+  // getSqlData();
+  getPatsUsers();
+});
 </script>
 
 <template>
@@ -119,13 +218,69 @@ async function getSqlData() {
           </div>
         </div>
       </div>
+
       <div class="md:w-1/2">
         <div class="card flex flex-col gap-4">
           <div class="font-semibold text-xl">Get MS SQL Data Example</div>
           <Button label="Get SQL Data" raised @click="getSqlData()" />
-          <div>{{ sqlData }}</div>
+          <!-- <div>{{ sqlData }}</div> -->
+        </div>
+
+        <div class="card flex flex-col gap-4">
+          <div class="font-semibold text-xl">Get Appointments</div>
+          <Button label="Get Users" raised @click="getAppointments()" />
+
+          <!-- <div>{{ sqlData }}</div> -->
+        </div>
+      </div>
+    </div>
+    <Divider></Divider>
+    <div class="flex flex-col md:flex-row gap-8">
+      <div class="container">
+        <div class="row">
+          <Select
+            v-model="selectedUser"
+            :options="sqlData"
+            optionLabel="UserName"
+            placeholder="Select a user"
+            class="w-50 md:w-14rem selectable"
+            @change="handleUserSelect">
+          </Select>
+        </div>
+        <div class="card" scrollable>
+          <DataTable :value="sqlDataClient" class="p-datatable-sm">
+            <Column field="CDCRNUm" header="#CDCR" style="min-width: 100px" frozen class="font-bold"></Column>
+            <Column field="FirstName" header="Client Name" style="min-width: 100px"></Column>
+            <Column field="PID" header="PID" style="min-width: 100px"></Column>
+            <Column field="DOB" header="DOB" style="min-width: 100px"></Column>
+            <Column field="soms.paroleunitname" header="Parole Unit" style="min-width: 100px"></Column>
+
+            <Column
+              field="LastAttendedAppointmentDate"
+              header="Last Attended Appointment"
+              style="min-width: 100px"></Column>
+            <Column field="NextAppointmentDate" header="Next Appointment" style="min-width: 100px"></Column>
+            <Column field="LastCaseNoteDate" header="Last Note" style="min-width: 100px"></Column>
+          </DataTable>
+        </div>
+      </div>
+    </div>
+    <Divider></Divider>
+    <div class="flex flex-col md:flex-row gap-8">
+      <div class="md:w-1/2">
+        <div class="card flex flex-col gap-4">
+          <div class="font-semibold text-xl">Get Client assignments</div>
+          <Button label="Get Assignments" raised @click="getClientAssign()" />
         </div>
       </div>
     </div>
   </Fluid>
 </template>
+<style>
+.row {
+  width: 100%;
+}
+.selectable {
+  width: 25% !important;
+}
+</style>

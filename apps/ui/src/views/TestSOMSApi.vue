@@ -10,6 +10,56 @@ const offenderIdSearch = ref('11554234');
 const postPayload = ref({});
 const dropdownData = ref({});
 
+const selectedLocation = ref(null);
+const selectedStaff = ref(null);
+const locationOptions = ref([]);
+
+const staffOptions = ref([
+  { label: 'John Doe', value: 1 },
+  { label: 'Jane Smith', value: 2 },
+  { label: 'Alice Johnson', value: 3 },
+]);
+
+const staffTableData = ref([]);
+
+async function getLocationDesc() {
+  try {
+    loading.value.message = 'Getting SQL info...';
+    loading.value.isLoading = true;
+    // Fetch all locations
+    const res = await apiFetch.get(`/location/v1/`, {
+      timeout: 10000,
+      cache: 'reload',
+    });
+    // Map to dropdown format
+    locationOptions.value = (res.data || []).map((loc) => ({
+      label: loc.ComplexDesc, // or loc.LocationDesc if that's the field name
+      value: loc.ComplexID, // or loc.LocationID if that's the field name
+    }));
+  } catch (error) {
+    loading.value.isLoading = false;
+    console.error('Error fetching user info:', error);
+  } finally {
+    loading.value.isLoading = false;
+  }
+}
+
+async function fetchStaffAssignments() {
+  // Replace with your actual API endpoint and params
+  try {
+    staffTableData.value = [];
+    if (!selectedLocation.value && !selectedStaff.value) return;
+    const params = new URLSearchParams();
+    if (selectedLocation.value) params.append('location', selectedLocation.value);
+    if (selectedStaff.value) params.append('staffId', selectedStaff.value);
+    const res = await apiFetch.get(`/assignments/v1/0?${params.toString()}`);
+    staffTableData.value = res.data || [];
+  } catch (error) {
+    staffTableData.value = [];
+    console.error('Error fetching staff assignments:', error);
+  }
+}
+
 async function getSomsInfo() {
   try {
     loading.value.message = 'Getting SOMS info...';
@@ -36,7 +86,7 @@ async function postSomsInfo() {
   try {
     loading.value.message = 'Posting SOMS info...';
     loading.value.isLoading = true;
-    const res = await apiFetch.post(`/examplesavetosoms/v1/wsAddTreatmentAssessment`, {
+    const res = await apiFetch.post(`/assignments/v1/new`, {
       timeout: 10000,
       body: JSON.stringify(postPayload.value),
     });
@@ -104,6 +154,7 @@ const treatmentTypeOptions = computed(() => {
 // Initialize dropdown data on component mount
 onMounted(() => {
   getAssessmentData();
+  getLocationDesc();
 });
 </script>
 
@@ -171,6 +222,46 @@ onMounted(() => {
           </div>
         </div>
         {{ somsData.disabilitySummary }}
+      </div>
+    </div>
+    <div class="pt-4">
+      <div class="card flex flex-col gap-4">
+        <div class="font-semibold text-xl">Staff Assignment Filter</div>
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-6">
+            <label class="block mb-2">Location</label>
+            <Select
+              v-model="selectedLocation"
+              :options="locationOptions"
+              optionLabel="label"
+              placeholder="Select Location"
+              class="w-full"
+              @change="fetchStaffAssignments" />
+          </div>
+          <div class="col-span-6">
+            <label class="block mb-2">Staff</label>
+            <Select
+              v-model="selectedStaff"
+              :options="staffOptions"
+              optionLabel="label"
+              placeholder="Select Staff"
+              class="w-full"
+              @change="fetchStaffAssignments" />
+          </div>
+        </div>
+        <div class="mt-4">
+          <DataTable :value="staffTableData" v-if="staffTableData.length">
+            <Column field="MhStatus" header="MHLOC" />
+            <Column field="CDCRNum" header="CDCR#" />
+            <Column field="ClientName" header="Client Name" />
+            <Column field="LocationDesc" header="BHR Office" />
+            <Column field="SocialWorker" header="Social Worker" />
+            <Column field="Psychiatrist" header="Physchiatrist" />
+            <Column field="Psychologist" header="Psychologist" />
+            <Column field="ParoleAgent" header="Parole Agent" />
+          </DataTable>
+          <div v-else class="text-gray-500">No data to display.</div>
+        </div>
       </div>
     </div>
   </Fluid>
